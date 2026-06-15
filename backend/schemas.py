@@ -12,6 +12,7 @@ class DatasetRequest(BaseModel):
     n_classes: Optional[int] = 2  # for classification
     n_clusters: Optional[int] = 3 # for clustering
     noise: Optional[float] = 0.1  # for regression and clustering
+    n_informative: Optional[int] = 10 # for regression
 
 class ModelConfig(BaseModel):
     id: str

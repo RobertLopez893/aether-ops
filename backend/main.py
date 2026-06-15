@@ -21,9 +21,14 @@ def health_check():
     return {"status": "ok"}
 
 from schemas import ExperimentRequest, ExperimentResponse
-from ml_core import run_experiment
+from ml_core import run_experiment, run_experiment_stream
+from fastapi.responses import StreamingResponse
 
 @app.post("/api/experiment", response_model=ExperimentResponse)
 def run_ml_experiment(req: ExperimentRequest):
     return run_experiment(req)
+
+@app.post("/api/experiment_stream")
+async def run_ml_experiment_stream(req: ExperimentRequest):
+    return StreamingResponse(run_experiment_stream(req), media_type="text/event-stream")
 
