@@ -39,7 +39,34 @@ function App() {
   const [nParams, setNParams] = useState({ n_samples: 1000, n_features: 10, test_size: 0.2, n_informative: 5, noise: 0.1, balance: true });
   const [selectedModels, setSelectedModels] = useState([]);
 
-  useEffect(() => { document.documentElement.setAttribute('data-theme', theme); }, [theme]);
+  useEffect(() => { 
+    document.documentElement.setAttribute('data-theme', theme); 
+    if (window.particlesJS) {
+      window.particlesJS("particles-js", {
+        "particles": {
+          "number": { "value": 70, "density": { "enable": true, "value_area": 900 } },
+          "color": { "value": theme === 'dark' ? "#38bdf8" : "#0284c7" },
+          "shape": { "type": "circle" },
+          "opacity": { "value": 0.4, "random": false },
+          "size": { "value": 3, "random": true },
+          "line_linked": {
+            "enable": true,
+            "distance": 150,
+            "color": theme === 'dark' ? "#818cf8" : "#0369a1",
+            "opacity": 0.3,
+            "width": 1
+          },
+          "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "out_mode": "out" }
+        },
+        "interactivity": {
+          "detect_on": "window",
+          "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+          "modes": { "grab": { "distance": 180, "line_linked": { "opacity": 0.8 } }, "push": { "particles_nb": 4 } }
+        },
+        "retina_detect": true
+      });
+    }
+  }, [theme]);
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
 
   const handleProblemChange = (e) => {
@@ -144,6 +171,8 @@ function App() {
   };
 
   return (
+    <>
+    <div id="particles-js" style={{position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1}}></div>
     <div className="app-container">
       {modalData && (
         <div className="modal-overlay" onClick={() => setModalData(null)}>
@@ -334,6 +363,7 @@ function App() {
         <p style={{fontSize: '0.8rem', opacity: 0.7}}>AetherOps - MLOps Virtual Laboratory</p>
       </footer>
     </div>
+    </>
   );
 }
 
